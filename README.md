@@ -1,85 +1,46 @@
-<div align="center">
+# Ashwath Raj
 
-<pre>
-  +--------------------------------------------------------------+
-  |                                                              |
-  |   A S H W A T H   R A J                                    |
-  |   --------------------------------------------------------   |
-  |   APPLIED AI  /  SYSTEMS ENGINEERING  /  QUANTUM COMPUTING    |
-  |                                                              |
-  +--------------------------------------------------------------+
-</pre>
+Computer Science and Engineering undergraduate at **SRM University-AP** with a **9.69/10 CGPA**. I build software across Applied AI, agentic systems, retrieval engineering, Linux systems and quantum computing, with an emphasis on reliable execution and measurable results.
 
-**I build intelligent systems that hold up beyond the demo.**
+## Highlights
 
-[Portfolio](https://ashwath-raj.github.io/)  ·  [LinkedIn](https://www.linkedin.com/in/ashwath-raj-mulakalapalli/)  ·  [LeetCode](https://leetcode.com/u/Ashwath_Raj/)  ·  [X](https://x.com/AiRusted)  ·  [Email](mailto:ashwathraj2007@gmail.com)
+- **1st Place — Qiskit Fall Fest 2026, Optimization Track:** Team Lead; built a QAOA-based portfolio optimisation solution.
+- **1st Place — QTalks 2026:** Individual result.
+- **Final 15 of ~200 teams — DeepMind × Google Cloud Startup Buildathon India 2026:** Project LARA.
+- **Co-author and presenter — ICML-ALGO 2025:** Research on ML-driven predictive modelling and biogas process optimisation.
+- **400+ LeetCode problems solved.** LeetCode confirmed that my Problem 297 test-suite feedback informed test improvements and credited 100 LeetCoins.
+- Participated in **40+ hackathons** across AI, software and quantum computing.
 
-</div>
+## Experience
 
----
+**AI Engineering Intern — GYTWorkz Technologies** · June–August 2026  
+Worked on a governed, local-first agent-harness proof of concept covering PRD decomposition, capacity-aware task assignment, approvals and execution tracking. Also contributed to the Onyx Enterprise / Onyx Meridian demonstration platform.
 
-I'm **Ashwath Raj**, a Computer Science and Engineering undergraduate at **SRM University-AP** with a **9.69/10 CGPA**. My focus is Applied AI, agentic systems, retrieval engineering, Linux systems and quantum optimisation. I care about evaluation, bounded execution and systems that make their decisions inspectable.
+**Program Development Intern — RURO (GOPIKA Initiative)** · December 2025–January 2026  
+Contributed to an agricultural AI prototype using RAG, OCR, LLM inference and multimodal interaction. Controlled tests reported **93.4% context-selection correctness**; this was a retrieval/context-selection measure, not model accuracy.
 
-## Selected signals
+## Selected Projects
 
-| **9.69 / 10** | **40+** | **400+** | **Final 15 / ~200** |
-|:--:|:--:|:--:|:--:|
-| CGPA | Hackathons | LeetCode solved | DeepMind × Google Cloud Buildathon |
+- **[RUSTED AI](https://github.com/Ashwath-Raj/Rusted-AI)** — Rust-native, local-first computer-operator runtime focused on tool policies, approval gates and isolated Ubuntu execution.
+- **[Silver-Qx-Finance](https://github.com/Ashwath-Raj/Silver-Qx-Finance)** — QUBO/Ising portfolio formulation, p=1 QAOA and classical benchmarking; Qiskit Fall Fest 2026 winning project.
+- **[GLYVEX](https://ashwath-raj.github.io/project-glyvex.html)** — Linux touchpad gesture pipeline using evdev, multi-touch processing and ONNX recognition.
+- **[RIPTIDE](https://ashwath-raj.github.io/project-riptide.html)** — RAG security prototype with prompt-injection screening, context isolation and evidence validation.
+- **[LARA](https://ashwath-raj.github.io/project-lara.html)** — Agentic runtime project presented at the DeepMind × Google Cloud Startup Buildathon India 2026.
 
-- **1st Place — Qiskit Fall Fest 2026, Optimization Track** · Team Lead; QAOA portfolio optimisation
-- **1st Place — QTalks 2026** · Individual
-- **LeetCode Problem 297** · Feedback accepted into test-suite improvements; 100 LeetCoins credited
+More projects and technical case studies: **[ashwath-raj.github.io](https://ashwath-raj.github.io/)**
 
-## Selected work
+## Technical Focus
 
-| Project | What it explores |
-|---|---|
-| [**RUSTED AI**](https://github.com/Ashwath-Raj/Rusted-AI) | Rust-native, local-first computer-operator runtime with tool policies, approval gates and isolated Ubuntu execution |
-| [**Silver-Qx-Finance**](https://github.com/Ashwath-Raj/Silver-Qx-Finance) | QUBO / Ising portfolio formulation, p=1 QAOA and exact classical comparison · Qiskit Fall Fest 1st Place |
-| [**GLYVEX**](https://ashwath-raj.github.io/project-glyvex.html) | Linux touchpad gesture pipeline: evdev, multi-touch state machine and ONNX recognition |
-| [**RIPTIDE**](https://ashwath-raj.github.io/project-riptide.html) | Retrieval security prototype with prompt-injection screening, context isolation and evidence validation |
-| [**LARA**](https://ashwath-raj.github.io/project-lara.html) | Agentic runtime buildathon project · DeepMind × Google Cloud Startup Buildathon India 2026 Final 15 |
+**Languages:** Rust, Python, C, C++, Java, JavaScript, TypeScript, SQL  
+**AI:** RAG, agent orchestration, retrieval evaluation, LLM application engineering, OCR  
+**Systems:** Ubuntu/Linux, FastAPI, PostgreSQL, Docker, QEMU, MPI  
+**Quantum:** Qiskit, Qiskit Aer, QAOA, QUBO and Ising optimisation
 
-[More projects and technical case files →](https://ashwath-raj.github.io/projects.html)
+## Links
 
-## Experience & research
-
-- **AI Engineering Intern — GYTWorkz Technologies** · Governed agent-harness PoC; contributed to Onyx Enterprise / Onyx Meridian demo workflows.
-- **Program Development Intern — RURO (GOPIKA)** · Agricultural AI prototype spanning RAG, OCR, retrieval validation and multimodal streaming. Controlled tests reported **93.4% context-selection correctness** (not model accuracy).
-- **ICML-ALGO 2025 — Co-author & presenter** · ML-driven predictive modelling and biogas process optimisation.
-
-## Technical focus
-
-`Rust` · `Python` · `C/C++` · `Linux` · `FastAPI` · `PostgreSQL` · `Qdrant` · `RAG / GraphRAG` · `Agent orchestration` · `Qiskit / QAOA` · `MPI`
-
-## Live GitHub cards
-
-<!-- These SVGs are generated by pedrocatalao/github-cool-readme and published to the cards branch. -->
-<div align="center">
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Ashwath-Raj/Ashwath-Raj/cards/green/about-dark.svg">
-  <img src="https://raw.githubusercontent.com/Ashwath-Raj/Ashwath-Raj/cards/green/about-light.svg" width="400" alt="Green dot-matrix profile card" />
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Ashwath-Raj/Ashwath-Raj/cards/classic/languages-dark.svg">
-  <img src="https://raw.githubusercontent.com/Ashwath-Raj/Ashwath-Raj/cards/classic/languages-light.svg" width="400" alt="Most used programming languages" />
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Ashwath-Raj/Ashwath-Raj/cards/classic/summary-dark.svg">
-  <img src="https://raw.githubusercontent.com/Ashwath-Raj/Ashwath-Raj/cards/classic/summary-light.svg" width="400" alt="GitHub contribution summary" />
-</picture>
-
-</div>
-
-<sub>Cards are generated with the upstream <a href="https://github.com/pedrocatalao/github-cool-readme">github-cool-readme</a> action and refreshed by GitHub Actions. They switch light/dark assets automatically. Download rankings and external-PR cards are intentionally omitted.</sub>
-
----
-
-<div align="center">
-
-**Build deliberately. Measure honestly.**
-
-</div>
+- [Portfolio](https://ashwath-raj.github.io/)
+- [LinkedIn](https://www.linkedin.com/in/ashwath-raj-mulakalapalli/)
+- [GitHub](https://github.com/Ashwath-Raj)
+- [LeetCode](https://leetcode.com/u/Ashwath_Raj/)
+- [X](https://x.com/AiRusted)
+- [Email](mailto:ashwathraj2007@gmail.com)
