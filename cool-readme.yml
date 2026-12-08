@@ -1,0 +1,33 @@
+user: Ashwath-Raj
+
+show: [about, languages, summary]
+
+count:
+  private: false
+  orgs: false
+
+look:
+  style: dotmatrix
+  color: cyan
+  animations: true
+  background: 07111F
+  border: false
+
+cards:
+  about:
+    title: Field notes
+    headline: "*Applied AI* / Systems / Quantum"
+    lines:
+      - "CSE undergraduate @ SRM University-AP"
+      - "Building retrieval systems, governed agents and quantum workflows."
+    facts:
+      CGPA: "9.69 / 10"
+      LeetCode: "400+ solved"
+      Recognition: "Qiskit Fall Fest 2026 · 1st place"
+  languages:
+    title: Languages by repository activity
+    count: 6
+    other: true
+  summary:
+    title: GitHub activity
+    ring: percent

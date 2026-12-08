@@ -1,0 +1,63 @@
+name: Refresh profile telemetry
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-telemetry
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout profile repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Verify the card-generation token exists
+        env:
+          PROFILE_CARDS_TOKEN: ${{ secrets.CARDS_TOKEN }}
+        run: |
+          if [ -z "${PROFILE_CARDS_TOKEN}" ]; then
+            echo "Missing CARDS_TOKEN. Add a classic PAT with repo, read:org and read:user scopes in repository Actions secrets."
+            exit 1
+          fi
+
+      - name: Generate animated SVG cards
+        uses: pedrocatalao/github-cool-readme@v1
+        with:
+          token: ${{ secrets.CARDS_TOKEN }}
+          config: cool-readme.yml
+          output: ${{ runner.temp }}/cards
+
+      - name: Publish cards to the dedicated cards branch
+        run: |
+          set -euo pipefail
+          CARD_DIR="${RUNNER_TEMP}/cards"
+          if ! compgen -G "${CARD_DIR}/*.svg" > /dev/null; then
+            echo "No SVG cards were generated. Check cool-readme.yml and the generator logs."
+            exit 1
+          fi
+
+          git fetch --quiet --depth 1 origin cards:refs/remotes/origin/cards 2>/dev/null || true
+          git switch --quiet --orphan cards
+          cp "${CARD_DIR}"/*.svg .
+          git add -- *.svg
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --quiet -m "chore: refresh profile telemetry"
+
+          if git rev-parse --quiet --verify origin/cards >/dev/null && git diff --quiet origin/cards HEAD; then
+            echo "Cards are unchanged."
+            exit 0
+          fi
+
+          git push --force origin cards
