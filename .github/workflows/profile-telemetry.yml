@@ -31,33 +31,45 @@ jobs:
             exit 1
           fi
 
-      - name: Generate animated SVG cards
+      - name: Generate green dot-matrix About card
         uses: pedrocatalao/github-cool-readme@v1
         with:
           token: ${{ secrets.CARDS_TOKEN }}
-          config: cool-readme.yml
-          output: ${{ runner.temp }}/cards
+          config: cool-readme-green.yml
+          output: ${{ runner.temp }}/green
+
+      - name: Generate classic language and summary cards
+        uses: pedrocatalao/github-cool-readme@v1
+        with:
+          token: ${{ secrets.CARDS_TOKEN }}
+          config: cool-readme-classic.yml
+          output: ${{ runner.temp }}/classic
+
+      - name: Validate generated SVG assets
+        run: |
+          set -euo pipefail
+          test -s "${RUNNER_TEMP}/green/about-light.svg"
+          test -s "${RUNNER_TEMP}/green/about-dark.svg"
+          test -s "${RUNNER_TEMP}/classic/languages-light.svg"
+          test -s "${RUNNER_TEMP}/classic/languages-dark.svg"
+          test -s "${RUNNER_TEMP}/classic/summary-light.svg"
+          test -s "${RUNNER_TEMP}/classic/summary-dark.svg"
 
       - name: Publish cards to the dedicated cards branch
         run: |
           set -euo pipefail
-          CARD_DIR="${RUNNER_TEMP}/cards"
-          if ! compgen -G "${CARD_DIR}/*.svg" > /dev/null; then
-            echo "No SVG cards were generated. Check cool-readme.yml and the generator logs."
-            exit 1
-          fi
-
           git fetch --quiet --depth 1 origin cards:refs/remotes/origin/cards 2>/dev/null || true
           git switch --quiet --orphan cards
-          cp "${CARD_DIR}"/*.svg .
-          git add -- *.svg
+          mkdir -p green classic
+          cp "${RUNNER_TEMP}/green"/*.svg green/
+          cp "${RUNNER_TEMP}/classic"/*.svg classic/
+          git add -- green/*.svg classic/*.svg
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit --quiet -m "chore: refresh profile telemetry"
+          git commit --quiet -m "chore: refresh profile cards"
 
-          if git rev-parse --quiet --verify origin/cards >/dev/null && git diff --quiet origin/cards HEAD; then
+          if git rev-parse --quiet --verify refs/remotes/origin/cards >/dev/null && git diff --quiet refs/remotes/origin/cards HEAD; then
             echo "Cards are unchanged."
             exit 0
           fi
-
           git push --force origin cards

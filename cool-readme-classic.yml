@@ -1,0 +1,18 @@
+user: Ashwath-Raj
+show: [languages, summary]
+count:
+  private: false
+  orgs: false
+look:
+  style: classic
+  color: github
+  animations: true
+  border: false
+cards:
+  languages:
+    title: Languages by repository activity
+    count: 6
+    other: true
+  summary:
+    title: GitHub activity
+    ring: github

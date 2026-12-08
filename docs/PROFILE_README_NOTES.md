@@ -1,47 +1,34 @@
-# Profile README design notes
+# Profile README design notes · v4
 
-## Art direction
+## Visual direction
 
-A technical field notebook / instrument panel: deep navy, desaturated cyan, restrained orange accents, compact metadata, and expandable project case files. The README avoids the usual wall of colorful skill badges.
+A compact, text-first engineering identity. The masthead is a short ASCII terminal label, not a generated banner. Green dot-matrix and classic GitHub cards provide the only high-contrast visual elements.
 
 ## Content hierarchy
 
-1. Field notes: concise positioning statement and professional links.
-2. Signals: academic, coding, competition and platform-feedback proof points.
-3. Selected builds: eight primary case files, each with engineering surface and maturity notes.
-4. Experience and research.
-5. Curated technical toolbox.
-6. Live GitHub telemetry.
-7. Leadership and contact routes.
+1. Name and discipline, with direct contact links.
+2. Four high-signal facts and three key recognitions.
+3. Five selected builds with concise scopes.
+4. Two internships and research.
+5. Curated technical focus.
+6. Green About and classic languages/activity cards.
 
-## Evidence decisions
+The detailed 445-entry skill inventory, long project descriptions and broader leadership chronology remain on the portfolio rather than bloating the profile README.
 
-- Uses the latest confirmed CGPA of 9.69/10.
-- Uses 40+ hackathons and 400+ LeetCode problems from current supplied portfolio context.
-- Qiskit Fall Fest 2026 Optimization Track is a team first-place result; QTalks is an individual first-place result.
-- DeepMind × Google Cloud Startup Buildathon is Final 15 of around 200 shortlisted teams; no Top 7 claim.
-- LeetCode credited 100 LeetCoins and confirmed the Problem 297 feedback informed test-suite improvements. No claim that the user authored LeetCode's code change.
-- GOPIKA's 93.4% figure is scoped to context-selection correctness, not model accuracy.
-- LUMEN and LARA are labelled prototypes/competition implementations, not production deployments.
-- Team contributions are not inflated into solo ownership.
+## Card design
 
-## Privacy and contact
+The workflow invokes the upstream `pedrocatalao/github-cool-readme@v1` composite action twice with two supported config files. The green config renders only the About card using the dot-matrix style. The classic config renders languages and summary. Outputs are published into `green/` and `classic/` folders on the dedicated `cards` branch.
 
-The CSV files are source material only. They are not copied into this package or published to the repository. The archive did not contain a verified telephone number. Email contact was therefore not guessed or included; LinkedIn is the preferred contact route.
+Downloads are intentionally not enabled: that upstream card measures public release-asset downloads and public usage of GitHub Actions, not generic project views. No strong verified signal was available to justify showing it. Notable contributions, weekly rhythm and streak cards are also excluded.
 
-## Updating the profile
+## Accuracy
 
-Update claims only when source evidence supports the new value. Keep the distinction between:
-- personal awards and team awards;
-- research results and prototype results;
-- implemented features and roadmap proposals;
-- model accuracy and subsystem-specific validation.
-
-## Telemetry implementation
-
-- Uses the upstream `pedrocatalao/github-cool-readme@v1` composite action and its documented settings schema.
-- Generates three cards (`about`, `languages`, `summary`) in light and dark variants.
-- Deliberately leaves out repository-star rankings, external pull-request, streak and weekly-rhythm cards so weak popularity/activity signals do not dominate the profile.
-- Publishes generated SVGs to the dedicated `cards` branch, not `main`.
-- Requires repository secret `CARDS_TOKEN` (classic PAT with `repo`, `read:org`, and `read:user`, as specified by upstream). The GitHub Actions workflow token only publishes the generated files.
-- Acceptance check: the workflow run passes and `cards` contains all six SVGs. Before first successful run, README image URLs return 404 by design.
+- CGPA: 9.69/10.
+- Hackathons: 40+.
+- LeetCode: 400+ problems solved.
+- Qiskit Fall Fest 2026 Optimization Track: 1st Place, team result; user was Team Lead.
+- QTalks 2026: 1st Place, individual.
+- DeepMind × Google Cloud Startup Buildathon India 2026: Final 15 of approximately 200 teams.
+- LeetCode Problem 297: feedback informed test-suite improvements; LeetCoins credit received. No claim of directly authoring LeetCode's internal code.
+- GOPIKA 93.4% metric refers to context-selection correctness, not model accuracy.
+- LARA and other prototype work is not described as a production deployment.

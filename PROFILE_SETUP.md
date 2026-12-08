@@ -1,45 +1,51 @@
-# Profile README deployment notes
+# GitHub profile README · v4
 
-This package is designed for `Ashwath-Raj/Ashwath-Raj`.
+Target: `Ashwath-Raj/Ashwath-Raj`
 
-## What is included
+## Design
 
-- `README.md` — the redesigned profile README.
-- `cool-readme.yml` — configuration for Pedro Catalao's animated cards.
-- `.github/workflows/profile-telemetry.yml` — scheduled generation and publication to a dedicated `cards` branch.
-- `docs/PROFILE_README_NOTES.md` — design, verification and update notes.
-- `scripts/check_readme.py` — basic link / stale-claim / section checks.
-- `profile/README-preview.html` — browser preview of the layout (GitHub Markdown approximated).
-- `scripts/deploy_to_github.sh` — authenticated local deploy helper that commits the package to `main` without uploading source CSVs.
+- Compact profile README (quick positioning, quantified highlights, five featured builds, experience/research).
+- ASCII masthead only; no capsule-render banner or oversized gradient art.
+- Two styles generated from the upstream `pedrocatalao/github-cool-readme` action:
+  - `green/about-*`: transparent green dot-matrix About card.
+  - `classic/languages-*` and `classic/summary-*`: theme-aware classic stats and language cards.
+- Download rankings and notable external-PR cards are omitted because there is no verified evidence that those signals are strong enough to feature.
+- Raw source CSVs are not included.
 
-## Deploy the README package
+## Deploy
 
-From the extracted package directory, run:
+Extract the ZIP, enter the extracted folder and run:
 
 ```bash
 bash scripts/deploy_to_github.sh
 ```
 
-The script validates the README, clones `Ashwath-Raj/Ashwath-Raj`, copies only the README, card configuration, workflow and documentation files, creates a commit, and pushes to `main`. It does not upload the source CSVs. Authenticate Git first (`gh auth login` is recommended), and inspect the printed commit URL.
+The deploy script validates the README, clones the profile repo, replaces the README and the telemetry workflow/config files, then commits and pushes to `main`. It removes the old `cool-readme.yml` config to avoid ambiguity. It does not push raw CSVs or credentials.
 
-## Enable the animated SVG cards
+## Enable animated cards
 
-The `github-cool-readme` project currently requires a **classic personal access token** with `repo`, `read:org`, and `read:user` scopes for its private/organization-aware statistics.
+The generator is the upstream `pedrocatalao/github-cool-readme@v1` GitHub Action. This package does not reimplement its SVG renderer.
 
-1. In GitHub, create a classic PAT with those scopes. Do not paste it into a file or chat.
-2. In `Ashwath-Raj/Ashwath-Raj`, open **Settings → Secrets and variables → Actions → New repository secret**.
-3. Name it `CARDS_TOKEN` and paste the token value.
-4. Confirm the repository Actions workflow token has `Contents: Read and write` permission. The workflow file explicitly requests this permission.
-5. Open **Actions → Refresh profile telemetry → Run workflow**.
-6. After the first successful run, the `cards` branch should contain six theme-aware SVG files: `about-light.svg`, `about-dark.svg`, `languages-light.svg`, `languages-dark.svg`, `summary-light.svg`, and `summary-dark.svg`. The README displays all three cards and selects the light/dark version automatically.
-7. Open the workflow run and confirm the **Generate animated SVG cards** and **Publish cards to the dedicated cards branch** steps both pass. Then open the `cards` branch and confirm it contains all eight SVG assets.
+1. Create a **classic GitHub personal access token** with the upstream-required `repo`, `read:org`, and `read:user` scopes.
+2. In `Ashwath-Raj/Ashwath-Raj`, add it under **Settings → Secrets and variables → Actions** as `CARDS_TOKEN`. Never put the token in this folder or README.
+3. Confirm Actions is enabled and the workflow's `GITHUB_TOKEN` has `Contents: Read and write` (the workflow requests `contents: write`).
+4. Go to **Actions → Refresh profile telemetry → Run workflow**.
+5. A successful run creates/updates the `cards` branch with six SVG files:
+   - `green/about-light.svg`
+   - `green/about-dark.svg`
+   - `classic/languages-light.svg`
+   - `classic/languages-dark.svg`
+   - `classic/summary-light.svg`
+   - `classic/summary-dark.svg`
 
-If you prefer not to grant the broader `repo` scope, you can omit the card workflow and use only the static README. Do not replace this with an untrusted third-party stats proxy.
+Both light and dark variants are selected by `<picture>` in the README. The schedule refreshes daily; GitHub can delay scheduled workflow starts. Manual workflow dispatch remains available.
 
-## Notes
+## Validation
 
-- `CARDS_TOKEN` is only used by the action to collect the statistics described by its upstream project. It is not stored in the repository.
-- `GITHUB_TOKEN` publishes generated SVG assets to the separate `cards` branch.
-- The workflow schedule is daily; GitHub may delay or skip scheduled runs. `workflow_dispatch` allows manual refreshes.
-- Dynamic images are cached by GitHub. A newly generated card can take time to appear.
-- The static README remains complete if the telemetry workflow is disabled.
+Run:
+
+```bash
+python3 scripts/check_readme.py
+```
+
+The validation checks required content, balanced markup and all six card links. The SVG outputs themselves can only be verified after the first authenticated Actions run.

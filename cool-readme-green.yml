@@ -1,0 +1,21 @@
+user: Ashwath-Raj
+show: [about]
+count:
+  private: false
+  orgs: false
+look:
+  style: dotmatrix
+  color: green
+  animations: true
+  border: false
+cards:
+  about:
+    title: About
+    headline: "*Applied AI* / Systems / Quantum"
+    lines:
+      - "CSE @ SRM University-AP · 9.69 CGPA"
+      - "Agent runtimes, retrieval and quantum optimisation"
+    facts:
+      Recognition: "Qiskit Fall Fest 2026 · 1st place"
+      Buildathon: "DeepMind × Google Cloud · Final 15"
+      LeetCode: "400+ problems solved"
